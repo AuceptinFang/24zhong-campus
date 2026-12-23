@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大连市第二十四中学 · 3D 校园</title>
+  <style>html,body{background:#a9d4f5;height:100%;margin:0;font-family:-apple-system,PingFang SC,sans-serif;overflow:hidden}#app{width:100%;height:100%}#hud{-webkit-user-select:none;user-select:none;background:#ffffffd9;border-radius:8px;padding:8px 12px;font-size:13px;line-height:1.6;position:fixed;top:12px;left:12px}#hud b{font-size:15px}#hud{max-width:min(560px,100vw - 48px);max-height:calc(100vh - 48px);overflow-y:auto}#hud button{cursor:pointer;margin:2px 4px 0 0;font-size:12px}#hud .vg{margin-top:4px}#hud .vg>span{color:#666;min-width:2.6em;font-size:12px;display:inline-block}body.shot #hud{display:none}#hud .hd{align-items:center;gap:8px;display:flex}#hud .hd button{margin:0 0 0 auto}#hud.collapsed{padding:4px 10px}#hud.collapsed>:not(.hd){display:none!important}#hud.collapsed{font-size:0}#hud.collapsed .hd{font-size:13px}#tod{-webkit-user-select:none;user-select:none;background:#ffffffd9;border-radius:8px;align-items:center;gap:8px;max-width:calc(100vw - 48px);padding:5px 10px;font-size:13px;display:flex;position:fixed;bottom:12px;left:12px}#tod button{cursor:pointer;font-size:12px}#tod input{width:min(240px,40vw);margin:0}#tod .t{font-variant-numeric:tabular-nums;min-width:6.6em}body.shot #tod{display:none}</style>
+  <script type="module" crossorigin src="./assets/index-BURLFnw6.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three.core-Dp-eO7LC.js">
+  <link rel="modulepreload" crossorigin href="./assets/three.module-BGJV0_GO.js">
+  <link rel="modulepreload" crossorigin href="./assets/Pass-CKpvEJMp.js">
+  <link rel="modulepreload" crossorigin href="./assets/ShaderPass-Kp0xVpu0.js">
+  <link rel="modulepreload" crossorigin href="./assets/materials-DS33wOat.js">
+  <link rel="modulepreload" crossorigin href="./assets/ground-BFYPu7jY.js">
+  <link rel="modulepreload" crossorigin href="./assets/season-lRMzwnwe.js">
+  <link rel="modulepreload" crossorigin href="./assets/world-BcpfndQQ.js">
+  <link rel="modulepreload" crossorigin href="./assets/daylight-BtrF3JLZ.js">
+</head>
+<body>
+  <div id="app"></div>
+  <div id="hud">
+    <div class="hd"><b>大连市第二十四中学</b><button id="hud-toggle" title="收起 / 展开面板（H）">收起</button></div>
+    左键旋转 · 右键平移 · 滚轮缩放<br />
+    <div id="views"></div>
+  </div>
+  <script>
+    // 面板可收起（用户："左边挡着影响我视野"）：只留标题行；状态记在本机浏览器，H 键切换
+    (() => {
+      const hud = document.getElementById('hud'), btn = document.getElementById('hud-toggle');
+      const set = (c) => { hud.classList.toggle('collapsed', c); btn.textContent = c ? '展开' : '收起'; try { localStorage.setItem('hudCollapsed', c ? '1' : '0'); } catch {} };
+      let c = true; try { c = localStorage.getItem('hudCollapsed') !== '0'; } catch {}
+      set(c);
+      btn.addEventListener('click', () => set(!hud.classList.contains('collapsed')));
+      addEventListener('keydown', (e) => { if ((e.key === 'h' || e.key === 'H') && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName ?? '')) set(!hud.classList.contains('collapsed')); });
+    })();
+  </script>
+</body>
+</html>

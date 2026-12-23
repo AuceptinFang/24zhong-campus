@@ -1,0 +1,1 @@
+var e=new URLSearchParams(location.search).get(`season`)===`winter`?`winter`:`summer`,t=`summer`,n=!1,r=new Set,i=()=>e;function a(e,i=!1){if(e!==t||i!==n){t=e,n=i;for(let t of r)t(e,n)}}function o(e){return r.add(e),(t!==`summer`||n)&&e(t,n),()=>r.delete(e)}export{o as n,a as r,i as t};
